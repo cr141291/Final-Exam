@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCF Enrollment Shopping Cart – Final Exam</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="utility" aria-label="Utility navigation"><span aria-hidden="true">←</span><span>Enrollment Services</span><span>UCF Student Portal</span></div>
+  <div class="brand">Enrollment Shopping Cart</div>
+</header>
+<div class="layout">
+  <nav aria-label="Enrollment navigation">
+    <a href="#schedule">View My Classes/Schedule</a>
+    <a href="#history">View Course History</a>
+    <a href="#cart" aria-current="page">Shopping Cart</a>
+    <a href="#add-classes">Add Classes</a>
+    <a href="#drop-classes">Drop Classes</a>
+    <a href="#swap-classes">Swap Classes</a>
+    <a href="#browse">Browse Course Catalog</a>
+    <a href="#class-search">Class Search</a>
+  </nav>
+  <main>
+    <h1>Enrollment Shopping Cart</h1>
+    <p class="intro">Use the Shopping Cart to temporarily save classes until it is time to enroll for this term. Select Validate to have the system check for possible conflicts prior to enrolling.</p>
+    <div class="term-row">
+      <span class="term" id="current-term">Spring 2027 | Undergraduate | University of Central Florida</span>
+      <button type="button" id="change-term">Change Term</button>
+    </div>
+
+    <section class="panel" aria-labelledby="add-cart-heading">
+      <h2 id="add-cart-heading">Add to Cart</h2>
+      <p class="subtle">Enter a class number or search for classes.</p>
+      <div class="grid">
+        <div class="field">
+          <label for="class-number">Enter Class Nbr</label>
+          <input id="class-number" name="class-number" inputmode="numeric" autocomplete="off" aria-describedby="class-number-hint">
+          <p class="hint" id="class-number-hint">Enter the class number provided in the course listing.</p>
+        </div>
+        <div class="field" style="align-self:end">
+          <button type="button" id="enter-class">Enter</button>
+        </div>
+        <div class="field full">
+          <span class="checkrow"><input type="checkbox" id="class-search-choice" checked><label for="class-search-choice">Find Classes using Class Search</label></span>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="open-search">Search</button>
+      </div>
+      <div class="status" id="cart-status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="class-search" aria-labelledby="search-heading">
+      <h2 id="search-heading">Search for Classes</h2>
+      <p class="subtle">University of Central Florida | Spring 2027<br>Select at least two search criteria, then select Search to view matching classes.</p>
+
+      <button type="button" class="secondary" id="class-search-toggle" aria-expanded="true" aria-controls="basic-search-fields">Class Search options – hide options</button>
+      <div id="basic-search-fields" class="disclosure-content">
+        <div class="grid">
+          <div class="field">
+            <label for="subject">Subject</label>
+            <select id="subject"><option value="">Select a subject</option><option>Art</option><option>Biology</option><option>Computer Science</option><option>English</option><option>Psychology</option></select>
+          </div>
+          <div class="field">
+            <label for="course-number">Course Number</label>
+            <select id="course-number"><option value="">Choose a comparison</option><option>contains</option><option>is exactly</option><option>greater than or equal to</option></select>
+          </div>
+          <div class="field">
+            <label for="course-keyword">Course Keyword</label>
+            <input id="course-keyword" type="text">
+          </div>
+          <div class="field">
+            <label for="career">Course Career</label>
+            <select id="career"><option>Undergraduate</option><option>Graduate</option><option>Law</option></select>
+          </div>
+          <div class="field">
+            <label for="location">Location</label>
+            <select id="location"><option value="">Any location</option><option>Orlando</option><option>Online</option></select>
+          </div>
+          <div class="field">
+            <label for="special-group">Special Course Group</label>
+            <select id="special-group"><option value="">Any group</option><option>Honors</option><option>Study Abroad</option></select>
+          </div>
+          <div class="field full checkrow">
+            <input type="checkbox" id="open-only" checked><label for="open-only">Show Open Classes Only</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclosure">
+        <button type="button" id="additional-toggle" aria-expanded="false" aria-controls="additional-fields">Additional Search Criteria – show options</button>
+        <div id="additional-fields" class="disclosure-content" hidden>
+          <div class="grid">
+            <div class="field"><label for="start-time">Meeting Start Time</label><select id="start-time"><option value="">Any start time</option><option>Before 9:00 AM</option><option>After 9:00 AM</option></select></div>
+            <div class="field"><label for="end-time">Meeting End Time</label><select id="end-time"><option value="">Any end time</option><option>Before 5:00 PM</option><option>After 5:00 PM</option></select></div>
+            <div class="field"><label for="instructor-last">Instructor Last Name</label><input id="instructor-last"></div>
+            <div class="field"><label for="textbook-title">Textbook Title</label><input id="textbook-title"></div>
+            <div class="field"><label for="department">Department</label><select id="department"><option value="">Any department</option><option>College of Sciences</option><option>College of Engineering</option></select></div>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="secondary" id="clear-search">Clear</button>
+        <button type="button" class="dark" id="submit-search">Search classes</button>
+      </div>
+      <div class="status" id="search-status" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+</div>
+<script>
+  const cartStatus = document.getElementById('cart-status');
+  const searchStatus = document.getElementById('search-status');
+
+  document.getElementById('change-term').addEventListener('click', () => {
+    cartStatus.textContent = 'Term selection would open here. This prototype is using Spring 2027.';
+  });
+  document.getElementById('enter-class').addEventListener('click', () => {
+    const number = document.getElementById('class-number').value.trim();
+    cartStatus.textContent = number ? `Class number ${number} is ready to be checked. This demonstration does not connect to UCF enrollment.` : 'Please enter a class number before selecting Enter.';
+    if (!number) document.getElementById('class-number').focus();
+  });
+  document.getElementById('open-search').addEventListener('click', () => {
+    document.getElementById('class-search').scrollIntoView({behavior:'smooth'});
+    document.getElementById('subject').focus({preventScroll:true});
+  });
+
+  function setDisclosure(buttonId, panelId, label, expanded) {
+    const button = document.getElementById(buttonId);
+    const panel = document.getElementById(panelId);
+    button.setAttribute('aria-expanded', String(expanded));
+    panel.hidden = !expanded;
+    button.textContent = `${label} – ${expanded ? 'hide options' : 'show options'}`;
+  }
+  document.getElementById('class-search-toggle').addEventListener('click', () => {
+    const expanded = document.getElementById('class-search-toggle').getAttribute('aria-expanded') !== 'true';
+    setDisclosure('class-search-toggle','basic-search-fields','Class Search options',expanded);
+  });
+  document.getElementById('additional-toggle').addEventListener('click', () => {
+    const expanded = document.getElementById('additional-toggle').getAttribute('aria-expanded') !== 'true';
+    setDisclosure('additional-toggle','additional-fields','Additional Search Criteria',expanded);
+  });
+  document.getElementById('clear-search').addEventListener('click', () => {
+    document.querySelectorAll('#class-search input').forEach(el => {
+      if (el.type === 'checkbox') el.checked = false; else el.value = '';
+    });
+    document.querySelectorAll('#class-search select').forEach(el => el.selectedIndex = 0);
+    searchStatus.textContent = 'Search criteria have been cleared.';
+  });
+  document.getElementById('submit-search').addEventListener('click', () => {
+    const chosen = ['subject','course-keyword','location','special-group'].filter(id => document.getElementById(id).value.trim()).length;
+    searchStatus.textContent = chosen >= 2
+      ? 'Your search criteria are ready. This prototype does not retrieve live course results.'
+      : 'Please select or enter at least two search criteria before searching.';
+  });
+</script>
+</body>
+</html>
